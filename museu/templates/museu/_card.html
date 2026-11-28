@@ -1,0 +1,10 @@
+<div class="card">
+    <h3><a href="{% url 'detalhe' dino.id %}">{{ dino.nome }}</a></h3>
+    <p>{{ dino.get_periodo_display }} • {{ dino.tamanho_metros }} m</p>
+    {% if dino.tamanho_metros >= 10 %}
+        <span class="selo">Gigante</span>
+    {% else %}
+        <span class="selo">Médio / Pequeno</span>
+    {% endif %}
+    <p>👀 {{ dino.visitas }} visita{{ dino.visitas|pluralize }}</p>
+</div>

@@ -1,0 +1,14 @@
+{% extends 'museu/base.html' %}
+{% block conteudo %}
+<h2>Exposição do Museu</h2>
+<p class="entradas">
+    Você já visitou o museu {{ entradas }} vez{{ entradas|pluralize:'es' }}!
+</p>
+<div class="grade">
+    {% for dino in dinossauros %}
+        {% include 'museu/_card.html' with dino=dino %}
+    {% empty %}
+        <p>Nenhum dinossauro cadastrado por enquanto.</p>
+    {% endfor %}
+</div>
+{% endblock %}

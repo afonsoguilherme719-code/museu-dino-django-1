@@ -1,0 +1,46 @@
+{% extends 'museu/base.html' %}
+{% block titulo %}{{ dino.nome }}{% endblock %}
+{% block conteudo %}
+<a href="{% url 'home' %}">← Voltar para a exposição</a>
+<div class="detalhe">
+    <h2>{{ dino.nome }}</h2>
+    <p>{{ dino.get_periodo_display }} • {{ dino.tamanho_metros }} m</p>
+    <p>👀 {{ dino.visitas }} visita{{ dino.visitas|pluralize }}</p>
+
+    <button id="botao-curiosidade" class="botao" type="button">Mostrar detalhes</button>
+    <p id="curiosidade-texto" class="escondido">
+        {{ dino.descricao|default:'Este dinossauro ainda não tem descrição cadastrada.' }}
+    </p>
+
+    <form method="post" action="{% url 'registrar_visita' dino.id %}">
+        {% csrf_token %}
+        <button type="submit" class="botao">🦖 Registrar visita</button>
+    </form>
+
+    <div class="quiz">
+        <h3>📏 Quiz: quem é maior?</h3>
+        <p>Este dinossauro mede <strong>{{ dino.tamanho_metros }} m</strong>. Compare com outro:</p>
+        {% if outros_dinos %}
+            <select id="rival-select" class="seletor-quiz">
+                {% for outro in outros_dinos %}
+                    <option value="{{ outro.tamanho_metros }}" data-nome="{{ outro.nome }}">
+                        {{ outro.nome }} ({{ outro.tamanho_metros }} m)
+                    </option>
+                {% endfor %}
+            </select>
+            <button
+                id="btn-quiz-maior"
+                class="botao alvo"
+                type="button"
+                data-atual-nome="{{ dino.nome }}"
+                data-atual-tamanho="{{ dino.tamanho_metros }}"
+            >
+                Quem é maior?
+            </button>
+            <p id="resultado-quiz" class="resultado-quiz"></p>
+        {% else %}
+            <p>Cadastre outro dinossauro para jogar o quiz de comparação de tamanho!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
